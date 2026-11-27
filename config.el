@@ -107,8 +107,8 @@
 (use-package! bazel
   :defer t
   :init
-  (add-to-list 'auto-mode-alist '("BUILD\\(\\.bazel\\)?\\'" . bazel-mode))
-  (add-to-list 'auto-mode-alist '("\\.BUILD\\'" . bazel-mode))
+  (add-to-list 'auto-mode-alist '("BUILD\\(\\.bazel\\)?\\'" . bazel-build-mode))
+  (add-to-list 'auto-mode-alist '("\\.BUILD\\'" . bazel-build-mode))
   (add-to-list 'auto-mode-alist '("\\.bzl\\'" . bazel-starlark-mode))
   (add-to-list 'auto-mode-alist '("WORKSPACE\\'" . bazel-workspace-mode))
   :config
@@ -150,14 +150,9 @@
         '(("github\\.com" . gfm-mode)
           ("overleaf\\.com" . latex-mode))))
 
-(after! code-review
-  (add-hook 'code-review-mode-hook
-            (lambda ()
-              (persp-add-buffer (current-buffer)))))
-
-;; vterm
-;; (after! vterm
-;;   (set-popup-rule! "^\\*vterm" :size 0.3 :vslot -4 :select t :quit nil :ttl 0 :side 'right))
+;; Open vterm in a regular Emacs window.
+(after! vterm
+  (set-popup-rule! "^\\*vterm" :ignore t))
 
 (after! flycheck
   :config
